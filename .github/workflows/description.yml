@@ -1,0 +1,27 @@
+# Pushes modrinth/description.md to the Modrinth project page whenever it changes.
+# Needs MODRINTH_TOKEN with the PROJECT_WRITE scope.
+name: description
+
+on:
+  push:
+    branches: [main]
+    paths: ["modrinth/description.md"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show whether an update is needed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: sync description to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: python3 scripts/ci/sync_description.py ${{ inputs.dry_run && '--dry-run' || '' }}

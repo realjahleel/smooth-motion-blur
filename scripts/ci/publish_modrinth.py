@@ -29,7 +29,7 @@ def token(dry_run):
     if not tok and not dry_run:
         raise SystemExit(
             "ERROR: MODRINTH_TOKEN is not set.\n"
-            "Create a Modrinth PAT (scopes VERSION_CREATE, VERSION_WRITE, PROJECT_READ) at "
+            "Create a Modrinth PAT (scopes VERSION_CREATE, VERSION_WRITE, PROJECT_READ, PROJECT_WRITE) at "
             "https://modrinth.com/settings/pats and store it as the repository secret MODRINTH_TOKEN.")
     return tok
 

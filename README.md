@@ -49,7 +49,7 @@ targets need Java 25.
   tested against the existing jar, snapshots update `versions/<line>-snapshot`, new
   releases get their own folder. Every port must build and pass the gametest before it
   is committed and published; a failed port opens an issue "Auto-port to <version> failed".
-- Needs the repository secret `MODRINTH_TOKEN` (Modrinth PAT with VERSION_CREATE,
+- Needs the repository secret `MODRINTH_TOKEN` (Modrinth PAT with VERSION_CREATE, PROJECT_WRITE,
   VERSION_WRITE and PROJECT_READ).
 
 The CI scripts live in `scripts/ci/` (Python 3, standard library only):
